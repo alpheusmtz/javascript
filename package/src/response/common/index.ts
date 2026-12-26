@@ -2,7 +2,9 @@ import type { CreateResponseStructOptions } from "#/response/common/struct";
 
 import { createResponseStruct } from "#/response/common/struct";
 
-/** Options of `createResponse` function. */
+/**
+ * Options of `createResponse` function.
+ */
 type CreateResponseOptions<B extends BodyInit = BodyInit> =
     CreateResponseStructOptions<B>;
 
@@ -29,9 +31,7 @@ type CreateResponseOptions<B extends BodyInit = BodyInit> =
  * const route = (): Response => {
  *     return createResponse({
  *         status: 404,
- *         headers: [
- *             ["Content-Type", "text/plain"],
- *         ],
+ *         headers: [["Content-Type", "text/plain"]],
  *         body: "Not Found",
  *     });
  * };

@@ -9,7 +9,9 @@ strictPeerDependencies: false
 minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
-    - "@apst/biome"
+    - "@apst/oxfmt"
+    - "@apst/oxlint"
     - "@apst/tsconfig"
     - "@apst/tsdown"
+    - "tsrs"
     - "ts-vista"

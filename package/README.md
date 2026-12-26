@@ -13,7 +13,7 @@ import { createJsonResponse } from "@jderstd/core";
 
 const route = (): Response => {
     return createJsonResponse();
-}
+};
 ```
 
 And the response will be shown as below:

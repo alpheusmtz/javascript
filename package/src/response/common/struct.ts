@@ -2,11 +2,12 @@ import type { HeaderTuple } from "#/@types/response";
 
 import { mergeHeaders } from "#/functions/merge-headers";
 
-/** Options of `createResponseStruct` function. */
+/**
+ * Options of `createResponseStruct` function.
+ */
 type CreateResponseStructOptions<B extends BodyInit = BodyInit> = {
     /**
-     * Status code of the response.
-     * By default, it is `200`.
+     * Status code of the response. By default, it is `200`.
      */
     status?: number;
     /**
@@ -19,17 +20,27 @@ type CreateResponseStructOptions<B extends BodyInit = BodyInit> = {
     body?: B;
 };
 
-/** Response structure. */
+/**
+ * Response structure.
+ */
 type ResponseStruct<B = unknown> = {
-    /** Status code of the response. */
+    /**
+     * Status code of the response.
+     */
     status: number;
-    /** Headers of the response. */
+    /**
+     * Headers of the response.
+     */
     headers: HeaderTuple[];
-    /** Body of the response. */
+    /**
+     * Body of the response.
+     */
     body?: B;
 };
 
-/** Create a response structure. */
+/**
+ * Create a response structure.
+ */
 const createResponseStruct = <B extends BodyInit = BodyInit>(
     options?: CreateResponseStructOptions<B>,
 ): ResponseStruct<B> => {

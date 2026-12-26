@@ -1,12 +1,11 @@
 import type { HeaderTuple } from "#/@types/response";
 
-/** Merge headers. */
+/**
+ * Merge headers.
+ */
 const mergeHeaders = (
     ...headersArray: (HeadersInit | undefined)[]
-): [
-    string,
-    string,
-][] => {
+): [string, string][] => {
     const result: Map<string, string> = new Map<string, string>();
 
     for (const headers of headersArray) {

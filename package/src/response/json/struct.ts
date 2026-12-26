@@ -11,13 +11,12 @@ import { mergeHeaders } from "#/functions/merge-headers";
 
 type CreateJsonSuccessResponseStructOptions<D = unknown> = {
     /**
-     * Whether the response is successful.
-     * By default, it is `true`.
+     * Whether the response is successful. By default, it is `true`.
      */
     success?: true;
     /**
-     * Status code of the response.
-     * By default, it is `200` for success and `400` for failure.
+     * Status code of the response. By default, it is `200` for success and
+     * `400` for failure.
      */
     status?: number;
     /**
@@ -36,13 +35,12 @@ type CreateJsonSuccessResponseStructOptions<D = unknown> = {
 
 type CreateJsonFailureResponseStructOptions = {
     /**
-     * Whether the response is successful.
-     * By default, it is `true`.
+     * Whether the response is successful. By default, it is `true`.
      */
     success?: false;
     /**
-     * Status code of the response.
-     * By default, it is `200` for success and `400` for failure.
+     * Status code of the response. By default, it is `200` for success and
+     * `400` for failure.
      */
     status?: number;
     /**
@@ -59,19 +57,29 @@ type CreateJsonFailureResponseStructOptions = {
     errors: JsonResponseErrorInput[];
 };
 
-/** Options of `createJsonResponseStruct` function. */
+/**
+ * Options of `createJsonResponseStruct` function.
+ */
 type CreateJsonResponseStructOptions<D = unknown> = Format<
     | CreateJsonSuccessResponseStructOptions<D>
     | CreateJsonFailureResponseStructOptions
 >;
 
-/** JSON Response structure. */
+/**
+ * JSON Response structure.
+ */
 type JsonResponseStruct<D = unknown> = {
-    /** Status code of the response. */
+    /**
+     * Status code of the response.
+     */
     status: number;
-    /** Headers of the response. */
+    /**
+     * Headers of the response.
+     */
     headers: HeaderTuple[];
-    /** JSON response. */
+    /**
+     * JSON response.
+     */
     json: JsonResponse<D>;
 };
 
@@ -86,7 +94,9 @@ const isResponseSuccess = <D>(
     return true;
 };
 
-/** Create a JSON response structure. */
+/**
+ * Create a JSON response structure.
+ */
 const createJsonResponseStruct = <D = unknown>(
     options?: CreateJsonResponseStructOptions<D>,
 ): JsonResponseStruct<D> => {
@@ -95,10 +105,7 @@ const createJsonResponseStruct = <D = unknown>(
     const status: number = options?.status ?? (isSuccess ? 200 : 400);
 
     const headers: HeaderTuple[] = mergeHeaders(options?.headers, [
-        [
-            "Content-Type",
-            "application/json",
-        ],
+        ["Content-Type", "application/json"],
     ]);
 
     const json: JsonResponse<D> = isSuccess
@@ -114,13 +121,11 @@ const createJsonResponseStruct = <D = unknown>(
               data: null,
               errors: (
                   options as CreateJsonFailureResponseStructOptions
-              ).errors.map(
-                  (e: JsonResponseErrorInput): JsonResponseError => ({
-                      code: e.code,
-                      path: e.path ?? [],
-                      message: e.message ?? null,
-                  }),
-              ),
+              ).errors.map((e: JsonResponseErrorInput): JsonResponseError => ({
+                  code: e.code,
+                  path: e.path ?? [],
+                  message: e.message ?? null,
+              })),
           };
 
     return {
