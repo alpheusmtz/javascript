@@ -2,7 +2,9 @@ import type { CreateJsonResponseStructOptions } from "#/response/json/struct";
 
 import { createJsonResponseStruct } from "#/response/json/struct";
 
-/** Options of `createJsonResponse` function. */
+/**
+ * Options of `createJsonResponse` function.
+ */
 type CreateJsonResponseOptions<D = unknown> =
     CreateJsonResponseStructOptions<D>;
 
@@ -30,7 +32,7 @@ type CreateJsonResponseOptions<D = unknown> =
  *     return createJsonResponse({
  *         data: "Hello, World!",
  *     });
- * }
+ * };
  * ```
  *
  * Example for creating a failure JSON response:
@@ -56,7 +58,7 @@ const createJsonResponse = <D = unknown>(
 ): Response => {
     const { status, headers, json } = createJsonResponseStruct(options);
 
-    return new Response(JSON.stringify(json), {
+    return Response.json(json, {
         status,
         headers,
     });

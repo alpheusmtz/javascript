@@ -1,8 +1,9 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsc"
-biome := "pnpm exec biome"
+tsrs := "pnpm exec tsrs"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -22,17 +23,31 @@ i:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
-# Lint code
-lint:
+# Lint code with ls-lint
+ls-lint:
     ls-lint -config .ls-lint.yaml
-    typos
-    cd ./{{pkg}} && {{tsc}} --noEmit
 
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+# Lint code with ls-lint
+lslint: ls-lint
+
+# Lint code with typos-cli
+typos:
+    typos
+
+# Type check code
+typecheck:
+    cd ./{{pkg}} && {{tsrs}} --noEmit
+    cd ./{{tst}} && {{tsrs}} --noEmit
+
+# Lint code with Oxlint
+lint:
+    {{oxlint}}
+
+# Fix lint issues with Oxlint
+lint-fix:
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
 # Build package
 build:
@@ -43,11 +58,7 @@ test:
     cd ./{{tst}} && {{vitest}} run
 
 # Check code
-check:
-    just fmt
-    just lint
-    just build
-    just test
+check: build fmt ls-lint typos typecheck lint test
 
 # Generate APIs documentation
 api:

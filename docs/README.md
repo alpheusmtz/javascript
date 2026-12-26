@@ -2,7 +2,7 @@
 
 # JDER Core
 
-A standard response builder. 
+A standard response builder.
 
 Compatible with all TypeScript/JavaScript frameworks with standard Response API.
 
@@ -36,7 +36,7 @@ import { createJsonResponse } from "@jderstd/core";
 
 const route = (): Response => {
     return createJsonResponse();
-}
+};
 ```
 
 And the response will be shown as below:
@@ -60,7 +60,7 @@ const route = (): Response => {
     return createJsonResponse({
         data: "Hello, World!",
     });
-}
+};
 ```
 
 And the response will be shown as below:
@@ -88,7 +88,7 @@ const route = (): Response => {
             },
         ],
     });
-}
+};
 ```
 
 And the response will be shown as below:
@@ -122,5 +122,5 @@ const route = (): Response => {
         },
         body: "Not Found",
     });
-}
+};
 ```

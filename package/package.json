@@ -3,26 +3,32 @@
     "version": "0.5.0",
     "description": "A standard response builder",
     "keywords": [
-        "jder",
         "core",
+        "javascript",
+        "jder",
+        "js",
         "response",
         "ts",
-        "typescript",
-        "js",
-        "javascript"
+        "typescript"
     ],
     "homepage": "https://github.com/jderstd/javascript",
     "bugs": "https://github.com/jderstd/javascript/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/jderstd/javascript.git",
-        "directory": "package"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jderstd/javascript.git",
+        "directory": "package"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -46,12 +52,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "ts-vista": "~0.2.3"
     }

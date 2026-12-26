@@ -34,7 +34,7 @@ import { createJsonResponse } from "@jderstd/core";
 
 const route = (): Response => {
     return createJsonResponse();
-}
+};
 ```
 
 And the response will be shown as below:
@@ -54,7 +54,7 @@ please refer to the [documentation](./docs/README.md).
 
 ## APIs
 
-For the package APIs, 
+For the package APIs,
 please refer to the [APIs](./apis/README.md).
 
 ## Contributing

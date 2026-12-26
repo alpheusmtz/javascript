@@ -95,18 +95,11 @@ describe("createJsonResponse test", (): void => {
         const res: Response = createJsonResponse({
             success: false,
             status: 500,
-            headers: [
-                [
-                    "X-Test",
-                    "test",
-                ],
-            ],
+            headers: [["X-Test", "test"]],
             errors: [
                 {
                     code: "server",
-                    path: [
-                        "server",
-                    ],
+                    path: ["server"],
                     message: "server",
                 },
             ],
@@ -124,9 +117,7 @@ describe("createJsonResponse test", (): void => {
             errors: [
                 {
                     code: "server",
-                    path: [
-                        "server",
-                    ],
+                    path: ["server"],
                     message: "server",
                 },
             ],
